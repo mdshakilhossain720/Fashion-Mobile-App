@@ -81,7 +81,7 @@ class HomeScreen extends ConsumerWidget {
               gap,
               box(const JournalSection()),
               gap,
-              box(const HomeFooter()),
+              //box(const HomeFooter()),
             ],
           ),
         ),

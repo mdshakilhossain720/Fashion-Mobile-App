@@ -12,4 +12,5 @@ abstract final class PrefKeys {
   static const wishlist = 'nova.wishlist';
   static const recentSearches = 'nova.recentSearches';
   static const user = 'nova.user';
+  static const addresses = 'nova.addresses';
 }

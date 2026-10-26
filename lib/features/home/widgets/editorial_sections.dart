@@ -32,9 +32,7 @@ class PromoBanner extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              AppNetworkImage(
-                unsplash('1441986300917-64674bd600d8', w: 1200),
-              ),
+              AppNetworkImage(unsplash('1441986300917-64674bd600d8', w: 1200)),
               const ColoredBox(color: Color(0x99000000)),
               Padding(
                 padding: const EdgeInsets.all(AppSpacing.xl),
@@ -103,7 +101,8 @@ class TrendingCollectionsSection extends StatelessWidget {
         SectionHeader(
           title: 'Trending Collections',
           subtitle: 'Curated edits our stylists love',
-          onViewAll: () => context.push(Routes.section(ProductSection.trending)),
+          onViewAll: () =>
+              context.push(Routes.section(ProductSection.trending)),
         ),
         const SizedBox(height: AppSpacing.md),
         SizedBox(
@@ -165,8 +164,9 @@ class _CollectionTile extends StatelessWidget {
                     collection.subtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style:
-                        context.text.bodySmall?.copyWith(color: Colors.white70),
+                    style: context.text.bodySmall?.copyWith(
+                      color: Colors.white70,
+                    ),
                   ),
                 ],
               ),
@@ -199,8 +199,10 @@ class ReviewsSection extends StatelessWidget {
             padding: AppSpacing.pagePadding,
             itemCount: mockReviews.length,
             separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.md),
-            itemBuilder: (_, i) =>
-                SizedBox(width: width, child: ReviewCard(review: mockReviews[i])),
+            itemBuilder: (_, i) => SizedBox(
+              width: width,
+              child: ReviewCard(review: mockReviews[i]),
+            ),
           ),
         ),
       ],
@@ -221,10 +223,7 @@ class ReviewCard extends StatelessWidget {
     final c = context.colors;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadius.card,
-      ),
+      decoration: BoxDecoration(color: c.surface, borderRadius: AppRadius.card),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -234,7 +233,10 @@ class ReviewCard extends StatelessWidget {
               ClipOval(
                 child: SizedBox.square(
                   dimension: 38,
-                  child: AppNetworkImage(review.avatarUrl, compactFallback: true),
+                  child: AppNetworkImage(
+                    review.avatarUrl,
+                    compactFallback: true,
+                  ),
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
@@ -311,8 +313,10 @@ class JournalSection extends StatelessWidget {
             padding: AppSpacing.pagePadding,
             itemCount: mockBlogPosts.length,
             separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.md),
-            itemBuilder: (_, i) =>
-                SizedBox(width: width, child: JournalCard(post: mockBlogPosts[i])),
+            itemBuilder: (_, i) => SizedBox(
+              width: width,
+              child: JournalCard(post: mockBlogPosts[i]),
+            ),
           ),
         ),
       ],
@@ -400,15 +404,20 @@ class HomeFooter extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: context.text.labelMedium),
-                          Text(sub,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: context.text.bodySmall
-                                  ?.copyWith(fontSize: 11)),
+                          Text(
+                            title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.text.labelMedium,
+                          ),
+                          Text(
+                            sub,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.text.bodySmall?.copyWith(
+                              fontSize: 11,
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -417,22 +426,22 @@ class HomeFooter extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xl),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: AppSpacing.xs,
-            children: [
-              for (final (label, route) in const [
-                ('About', Routes.about),
-                ('Contact', Routes.contact),
-                ('FAQ', Routes.faq),
-                ('Journal', Routes.blog),
-              ])
-                TextButton(
-                  onPressed: () => context.push(route),
-                  child: Text(label, style: context.text.labelMedium),
-                ),
-            ],
-          ),
+          // Wrap(
+          //   alignment: WrapAlignment.center,
+          //   spacing: AppSpacing.xs,
+          //   children: [
+          //     for (final (label, route) in const [
+          //       ('About', Routes.about),
+          //       ('Contact', Routes.contact),
+          //       ('FAQ', Routes.faq),
+          //       ('Journal', Routes.blog),
+          //     ])
+          //       TextButton(
+          //         onPressed: () => context.push(route),
+          //         child: Text(label, style: context.text.labelMedium),
+          //       ),
+          //   ],
+          // ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'NOVA',

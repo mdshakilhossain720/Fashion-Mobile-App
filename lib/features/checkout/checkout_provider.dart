@@ -6,6 +6,7 @@ import '../../data/models/order.dart';
 import '../auth/auth_provider.dart';
 import '../cart/cart_provider.dart';
 import '../orders/orders_provider.dart';
+import '../profile/address_provider.dart';
 
 class CheckoutState {
   const CheckoutState({
@@ -74,6 +75,16 @@ class CheckoutNotifier extends Notifier<CheckoutState> {
   @override
   CheckoutState build() {
     final user = ref.read(authProvider);
+    final saved = ref.read(defaultAddressProvider);
+    if (saved != null) {
+      return CheckoutState(
+        fullName: saved.fullName,
+        phone: saved.phone,
+        address: saved.address,
+        area: saved.area,
+        city: saved.city,
+      );
+    }
     return CheckoutState(
       fullName: user?.name ?? '',
       phone: user?.phone ?? '',

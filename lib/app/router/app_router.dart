@@ -4,11 +4,16 @@ import 'package:go_router/go_router.dart';
 
 import '../../data/models/category.dart';
 import '../../data/repositories/product_repository.dart';
+import '../../features/auth/auth_provider.dart';
 import '../../features/categories/categories_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/orders/order_details_screen.dart';
+import '../../features/orders/order_history_screen.dart';
 import '../../features/products/product_details_screen.dart';
 import '../../features/products/product_listing_screen.dart';
 import '../../features/products/providers/product_listing_provider.dart';
+import '../../features/profile/edit_profile_screen.dart';
+import '../../features/profile/profile_screen.dart';
 import '../../features/search/search_screen.dart';
 import '../../features/shell/main_shell.dart';
 import '../../features/shell/not_found_screen.dart';
@@ -17,6 +22,10 @@ import '../../features/wishlist/wishlist_screen.dart';
 import 'routes.dart';
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+/// Sends signed-out visitors to the Profile tab, which offers sign-in.
+GoRouterRedirect _requireSignIn(Ref ref) =>
+    (_, _) => ref.read(authProvider) == null ? Routes.profile : null;
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -81,42 +90,36 @@ final routerProvider = Provider<GoRouter>((ref) {
           //     ],
           //   ),
           // ]),
-          // TODO: replace placeholder with ProfileScreen and restore the
-          // orders sub-routes below.
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: Routes.profile,
-                builder: (_, _) => const PlaceholderScreen(
-                  title: 'Profile',
-                  icon: PlaceholderIcons.profile,
-                ),
+                builder: (_, _) => const ProfileScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    parentNavigatorKey: _rootKey,
+                    redirect: _requireSignIn(ref),
+                    builder: (_, _) => const EditProfileScreen(),
+                  ),
+                  GoRoute(
+                    path: 'orders',
+                    parentNavigatorKey: _rootKey,
+                    builder: (_, _) => const OrderHistoryScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':id',
+                        parentNavigatorKey: _rootKey,
+                        builder: (_, s) => OrderDetailsScreen(
+                          orderId: s.pathParameters['id']!,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),
-          // StatefulShellBranch(
-          //   routes: [
-          //     GoRoute(
-          //       path: Routes.profile,
-          //       builder: (_, _) => const ProfileScreen(),
-          //       routes: [
-          //         GoRoute(
-          //           path: 'orders',
-          //           parentNavigatorKey: _rootKey,
-          //           builder: (_, _) => const OrderHistoryScreen(),
-          //           routes: [
-          //             GoRoute(
-          //               path: ':id',
-          //               parentNavigatorKey: _rootKey,
-          //               builder: (_, s) =>
-          //                   OrderDetailsScreen(orderId: s.pathParameters['id']!),
-          //             ),
-          //           ],
-          //         ),
-          //       ],
-          //     ),
-          //   ],
-          // ),
         ],
       ),
 

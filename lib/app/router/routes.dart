@@ -13,6 +13,7 @@ abstract final class Routes {
   // Nested under tabs (rendered on the root navigator)
   static const checkout = '/cart/checkout';
   static String orderSuccess(String orderId) => '/cart/success/$orderId';
+  static const editProfile = '/profile/edit';
   static const orders = '/profile/orders';
   static String order(String id) => '/profile/orders/$id';
 

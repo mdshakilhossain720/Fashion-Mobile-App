@@ -17,13 +17,7 @@ class AuthNotifier extends Notifier<DemoUser?> {
     final raw = ref.read(sharedPrefsProvider).getString(PrefKeys.user);
     if (raw == null) return null;
     try {
-      final m = jsonDecode(raw) as Map<String, dynamic>;
-      return DemoUser(
-        name: m['name'] as String,
-        email: m['email'] as String,
-        phone: (m['phone'] as String?) ?? '01712345678',
-        avatarUrl: m['avatar'] as String?,
-      );
+      return DemoUser.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     } catch (_) {
       return null;
     }
@@ -39,7 +33,14 @@ class AuthNotifier extends Notifier<DemoUser?> {
             .where((w) => w.isNotEmpty)
             .map((w) => '${w[0].toUpperCase()}${w.substring(1)}')
             .join(' ');
-    _set(DemoUser(name: name, email: email, avatarUrl: MockAvatars.a6));
+    _set(
+      DemoUser(
+        name: name,
+        email: email.trim(),
+        avatarUrl: MockAvatars.a6,
+        memberSince: DateTime.now(),
+      ),
+    );
   }
 
   Future<void> signUp({
@@ -48,7 +49,21 @@ class AuthNotifier extends Notifier<DemoUser?> {
     required String phone,
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 1100));
-    _set(DemoUser(name: name.trim(), email: email.trim(), phone: phone));
+    _set(
+      DemoUser(
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone,
+        memberSince: DateTime.now(),
+      ),
+    );
+  }
+
+  /// Simulates a profile save round-trip and persists the result locally.
+  Future<void> updateProfile(DemoUser user) async {
+    if (state == null) return;
+    await Future<void>.delayed(const Duration(milliseconds: 800));
+    _set(user);
   }
 
   void signOut() {
@@ -58,14 +73,8 @@ class AuthNotifier extends Notifier<DemoUser?> {
 
   void _set(DemoUser user) {
     state = user;
-    ref.read(sharedPrefsProvider).setString(
-          PrefKeys.user,
-          jsonEncode({
-            'name': user.name,
-            'email': user.email,
-            'phone': user.phone,
-            'avatar': user.avatarUrl,
-          }),
-        );
+    ref
+        .read(sharedPrefsProvider)
+        .setString(PrefKeys.user, jsonEncode(user.toJson()));
   }
 }

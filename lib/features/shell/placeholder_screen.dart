@@ -31,5 +31,4 @@ class PlaceholderScreen extends StatelessWidget {
 /// Convenience icons for the placeholder tabs.
 abstract final class PlaceholderIcons {
   static const cart = LucideIcons.shoppingBag;
-  static const profile = LucideIcons.user;
 }

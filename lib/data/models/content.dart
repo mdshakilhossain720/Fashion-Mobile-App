@@ -124,18 +124,78 @@ class AppNotification {
       );
 }
 
+enum Gender {
+  female('Female'),
+  male('Male'),
+  other('Other'),
+  unspecified('Prefer not to say');
+
+  const Gender(this.label);
+  final String label;
+}
+
 class DemoUser {
   const DemoUser({
     required this.name,
     required this.email,
     this.phone = '01712345678',
     this.avatarUrl,
+    this.gender,
+    this.dateOfBirth,
+    this.memberSince,
   });
 
   final String name;
   final String email;
   final String phone;
   final String? avatarUrl;
+  final Gender? gender;
+  final DateTime? dateOfBirth;
+  final DateTime? memberSince;
+
+  /// Nullable fields are replaced only when their `clear*` flag is set,
+  /// so `null` can mean "keep" or "remove" unambiguously.
+  DemoUser copyWith({
+    String? name,
+    String? email,
+    String? phone,
+    String? avatarUrl,
+    bool clearAvatar = false,
+    Gender? gender,
+    bool clearGender = false,
+    DateTime? dateOfBirth,
+    bool clearDateOfBirth = false,
+  }) {
+    return DemoUser(
+      name: name ?? this.name,
+      email: email ?? this.email,
+      phone: phone ?? this.phone,
+      avatarUrl: clearAvatar ? null : (avatarUrl ?? this.avatarUrl),
+      gender: clearGender ? null : (gender ?? this.gender),
+      dateOfBirth: clearDateOfBirth ? null : (dateOfBirth ?? this.dateOfBirth),
+      memberSince: memberSince,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'name': name,
+        'email': email,
+        'phone': phone,
+        'avatar': avatarUrl,
+        'gender': gender?.name,
+        'dob': dateOfBirth?.toIso8601String(),
+        'since': memberSince?.toIso8601String(),
+      };
+
+  factory DemoUser.fromJson(Map<String, dynamic> m) => DemoUser(
+        name: m['name'] as String,
+        email: m['email'] as String,
+        phone: (m['phone'] as String?) ?? '01712345678',
+        avatarUrl: m['avatar'] as String?,
+        gender: Gender.values.asNameMap()[m['gender']],
+        dateOfBirth: DateTime.tryParse((m['dob'] as String?) ?? ''),
+        memberSince: DateTime.tryParse((m['since'] as String?) ?? ''),
+      );
 
   String get initials {
     final parts = name.trim().split(RegExp(r'\s+'));
