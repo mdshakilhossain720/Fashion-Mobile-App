@@ -44,7 +44,7 @@ abstract final class AppTheme {
     );
 
     final baseText = GoogleFonts.dmSansTextTheme(
-      ThemeData(brightness: brightness).textTheme,
+      // ThemeData(brightness: brightness).textTheme,
     ).apply(bodyColor: nova.textPrimary, displayColor: nova.textPrimary);
 
     final textTheme = baseText.copyWith(
@@ -114,7 +114,7 @@ abstract final class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: nova.background,
       canvasColor: nova.background,
-      textTheme: textTheme,
+      // textTheme: textTheme,
       splashFactory: InkSparkle.splashFactory,
       extensions: [nova],
       dividerTheme: DividerThemeData(
