@@ -21,6 +21,7 @@ import '../../features/search/search_screen.dart';
 import '../../features/shell/main_shell.dart';
 import '../../features/shell/not_found_screen.dart';
 import '../../features/splash/splash_screen.dart';
+import '../../features/support/support_chat_screen.dart';
 import '../../features/wishlist/wishlist_screen.dart';
 import 'routes.dart';
 
@@ -161,6 +162,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/product/:id',
         builder: (_, s) =>
             ProductDetailsScreen(productId: s.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: Routes.support,
+        builder: (_, _) => const SupportChatScreen(),
       ),
       GoRoute(
         path: Routes.search,

@@ -447,6 +447,14 @@ class _Settings extends ConsumerWidget {
           ),
           const Divider(height: 1),
           ProfileTile(
+            icon: LucideIcons.messageCircle,
+            title: 'Help & Support',
+            subtitle: 'Chat with Shop Assistant',
+            trailing: const Icon(LucideIcons.chevronRight, size: 18),
+            onTap: () => context.push(Routes.support),
+          ),
+          const Divider(height: 1),
+          ProfileTile(
             icon: LucideIcons.logOut,
             title: 'Log Out',
             destructive: true,

@@ -33,4 +33,5 @@ abstract final class Routes {
   static const faq = '/faq';
   static const about = '/about';
   static const notifications = '/notifications';
+  static const support = '/support';
 }
