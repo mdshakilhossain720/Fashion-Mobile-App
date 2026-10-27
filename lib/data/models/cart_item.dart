@@ -18,22 +18,20 @@ class CartItem {
 
   int get lineTotal => product.price * quantity;
 
-  String get variantLabel => [
-        if (size != null) 'Size $size',
-        ?colorName,
-      ].join('  ·  ');
+  String get variantLabel =>
+      [if (size != null) 'Size $size', ?colorName].join('  ·  ');
 
   CartItem copyWith({int? quantity}) => CartItem(
-        product: product,
-        quantity: quantity ?? this.quantity,
-        size: size,
-        colorName: colorName,
-      );
+    product: product,
+    quantity: quantity ?? this.quantity,
+    size: size,
+    colorName: colorName,
+  );
 
   Map<String, dynamic> toJson() => {
-        'productId': product.id,
-        'quantity': quantity,
-        'size': size,
-        'color': colorName,
-      };
+    'productId': product.id,
+    'quantity': quantity,
+    'size': size,
+    'color': colorName,
+  };
 }

@@ -49,15 +49,19 @@ class _ProductListingScreenState extends ConsumerState<ProductListingScreen> {
     final results = ref.watch(filteredProductsProvider(scope));
     final page = ref.watch(listingPageProvider(scope));
     final visible = results.take(page.visible).toList();
-    final category =
-        scope.category == null ? null : repo.category(scope.category!);
+    final category = scope.category == null
+        ? null
+        : repo.category(scope.category!);
     final title = category?.name ?? scope.section!.title;
 
     return Scaffold(
       body: CustomScrollView(
         slivers: [
           if (category != null)
-            _CollectionAppBar(category: category, count: repo.byCategory(category.id).length)
+            _CollectionAppBar(
+              category: category,
+              count: repo.byCategory(category.id).length,
+            )
           else
             SliverAppBar(
               pinned: true,
@@ -99,8 +103,7 @@ class _ProductListingScreenState extends ConsumerState<ProductListingScreen> {
               child: EmptyStateWidget(
                 icon: LucideIcons.searchX,
                 title: 'No products found',
-                message:
-                    'Try a different search or loosen your filters to see more.',
+                message: 'Try a different search or loosen your filters to see more.',
                 actionLabel: 'Clear Filters',
                 onAction: () {
                   _search.clear();
@@ -177,7 +180,11 @@ class _CollectionAppBar extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Color(0x66000000), Color(0x0D000000), Color(0xB3000000)],
+                      colors: [
+                        Color(0x66000000),
+                        Color(0x0D000000),
+                        Color(0xB3000000),
+                      ],
                     ),
                   ),
                 ),
@@ -285,7 +292,9 @@ class _ChipsRow extends ConsumerWidget {
             selected: selected,
             onSelected: (_) => onTap(),
             labelStyle: context.text.labelMedium?.copyWith(
-              color: selected ? context.colors.onInverse : context.colors.textPrimary,
+              color: selected
+                  ? context.colors.onInverse
+                  : context.colors.textPrimary,
             ),
           );
         },
@@ -471,10 +480,7 @@ class _LoadMore extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Text(
-            'Showing $shown of $total',
-            style: context.text.bodySmall,
-          ),
+          Text('Showing $shown of $total', style: context.text.bodySmall),
           const SizedBox(height: AppSpacing.sm),
           SizedBox(
             width: 160,

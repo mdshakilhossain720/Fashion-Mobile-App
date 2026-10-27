@@ -4,9 +4,15 @@ import 'package:lucide_icons_flutter/lucide_icons_600.dart';
 
 import '../../app/theme/app_spacing.dart';
 import '../utils/context_ext.dart';
+import 'animated_count_badge.dart';
 
 class NavDestination {
-  const NavDestination(this.label, this.icon, this.selectedIcon, [this.badge = 0]);
+  const NavDestination(
+    this.label,
+    this.icon,
+    this.selectedIcon, [
+    this.badge = 0,
+  ]);
 
   final String label;
   final IconData icon;
@@ -36,11 +42,22 @@ class CustomBottomNavigation extends StatelessWidget {
     final items = [
       const NavDestination('Home', LucideIcons.house, LucideIcons600.house),
       const NavDestination(
-          'Categories', LucideIcons.layoutGrid, LucideIcons600.layoutGrid),
+        'Categories',
+        LucideIcons.layoutGrid,
+        LucideIcons600.layoutGrid,
+      ),
       NavDestination(
-          'Wishlist', LucideIcons.heart, LucideIcons600.heart, wishlistCount),
-      NavDestination('Cart', LucideIcons.shoppingBag,
-          LucideIcons600.shoppingBag, cartCount),
+        'Wishlist',
+        LucideIcons.heart,
+        LucideIcons600.heart,
+        wishlistCount,
+      ),
+      NavDestination(
+        'Cart',
+        LucideIcons.shoppingBag,
+        LucideIcons600.shoppingBag,
+        cartCount,
+      ),
       const NavDestination('Profile', LucideIcons.user, LucideIcons600.user),
     ];
 
@@ -63,7 +80,8 @@ class CustomBottomNavigation extends StatelessWidget {
                     duration: AppDurations.medium,
                     curve: Curves.easeOutCubic,
                     top: 0,
-                    left: itemWidth * currentIndex +
+                    left:
+                        itemWidth * currentIndex +
                         (itemWidth - indicatorWidth) / 2,
                     child: Container(
                       width: indicatorWidth,
@@ -128,10 +146,8 @@ class _NavItem extends StatelessWidget {
               scale: selected ? 1.08 : 1,
               duration: AppDurations.medium,
               curve: Curves.easeOutBack,
-              child: Badge(
-                isLabelVisible: item.badge > 0,
-                offset: const Offset(7, -5),
-                label: Text(item.badge > 99 ? '99+' : '${item.badge}'),
+              child: AnimatedCountBadge(
+                count: item.badge,
                 child: Icon(
                   selected ? item.selectedIcon : item.icon,
                   size: 22,

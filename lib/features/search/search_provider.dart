@@ -23,8 +23,8 @@ final searchResultsProvider = Provider<List<Product>>((ref) {
 
 final recentSearchesProvider =
     NotifierProvider<RecentSearchesNotifier, List<String>>(
-  RecentSearchesNotifier.new,
-);
+      RecentSearchesNotifier.new,
+    );
 
 class RecentSearchesNotifier extends Notifier<List<String>> {
   static const _max = 8;

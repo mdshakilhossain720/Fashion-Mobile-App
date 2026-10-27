@@ -68,8 +68,7 @@ class WishlistScreen extends ConsumerWidget {
           ? EmptyStateWidget(
               icon: LucideIcons.heart,
               title: 'Your wishlist is empty',
-              message:
-                  'Tap the heart on anything you love and it will wait for you here.',
+              message: 'Tap the heart on anything you love and it will wait for you here.',
               actionLabel: 'Discover Products',
               onAction: () => context.go(Routes.home),
             )

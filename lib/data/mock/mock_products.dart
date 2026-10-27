@@ -50,7 +50,11 @@ final mockProducts = <Product>[
         'A relaxed, dropped-shoulder tee cut from 220 GSM combed cotton. '
         'Heavyweight enough to hold its shape, soft enough to live in — the '
         'foundation of every effortless outfit.',
-    highlights: ['100% combed cotton, 220 GSM', 'Oversized relaxed fit', 'Pre-shrunk, colourfast'],
+    highlights: [
+      '100% combed cotton, 220 GSM',
+      'Oversized relaxed fit',
+      'Pre-shrunk, colourfast',
+    ],
   ),
   Product(
     id: 'p02',
@@ -72,7 +76,11 @@ final mockProducts = <Product>[
         'Crafted from long-staple Egyptian cotton with a subtle sheen. A '
         'tailored silhouette, mother-of-pearl buttons and a soft spread '
         'collar make it as right for the office as it is for dinner.',
-    highlights: ['Egyptian cotton poplin', 'Tailored fit', 'Mother-of-pearl buttons'],
+    highlights: [
+      'Egyptian cotton poplin',
+      'Tailored fit',
+      'Mother-of-pearl buttons',
+    ],
   ),
   Product(
     id: 'p03',
@@ -97,7 +105,11 @@ final mockProducts = <Product>[
     description:
         'A fluid half-silk saree with a hand-finished zari border, woven by '
         'artisans in Tangail. Comes with an unstitched matching blouse piece.',
-    highlights: ['Half-silk with zari border', '6.3m incl. blouse piece', 'Dry clean only'],
+    highlights: [
+      'Half-silk with zari border',
+      '6.3m incl. blouse piece',
+      'Dry clean only',
+    ],
   ),
   Product(
     id: 'p04',
@@ -135,7 +147,11 @@ final mockProducts = <Product>[
     description:
         'A breathable two-piece set in brushed cotton jersey with a '
         'comfortable elastic waist — made for running, climbing and napping.',
-    highlights: ['Brushed cotton jersey', 'Tag-free comfort', 'Machine washable'],
+    highlights: [
+      'Brushed cotton jersey',
+      'Tag-free comfort',
+      'Machine washable',
+    ],
   ),
   Product(
     id: 'p06',
@@ -210,7 +226,11 @@ final mockProducts = <Product>[
     description:
         'A set of two textured cotton-linen cushion covers with hidden '
         'zips. Inserts included. Calm neutrals that work in any room.',
-    highlights: ['Set of 2, 45 × 45 cm', 'Cotton-linen blend', 'Inserts included'],
+    highlights: [
+      'Set of 2, 45 × 45 cm',
+      'Cotton-linen blend',
+      'Inserts included',
+    ],
   ),
   Product(
     id: 'p10',
@@ -452,7 +472,11 @@ final mockProducts = <Product>[
     description:
         'Smart, soft chinos with a hint of stretch and a clean slim-straight '
         'leg. The weekday trouser you will reach for most.',
-    highlights: ['Cotton twill with stretch', 'Slim-straight leg', 'Wrinkle-resistant'],
+    highlights: [
+      'Cotton twill with stretch',
+      'Slim-straight leg',
+      'Wrinkle-resistant',
+    ],
   ),
   Product(
     id: 'p24',
@@ -469,6 +493,10 @@ final mockProducts = <Product>[
     description:
         'A rich, resinous oud with smoky saffron and a whisper of sandalwood. '
         'Concentrated and long-lasting.',
-    highlights: ['Pure oil concentrate', 'Notes: oud, saffron, sandalwood', 'Alcohol-free'],
+    highlights: [
+      'Pure oil concentrate',
+      'Notes: oud, saffron, sandalwood',
+      'Alcohol-free',
+    ],
   ),
 ];

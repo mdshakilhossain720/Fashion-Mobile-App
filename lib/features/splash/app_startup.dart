@@ -45,9 +45,8 @@ final appStartupProvider = FutureProvider<String>((ref) async {
 /// Loads [url] into the image cache so the hero banner paints instantly.
 Future<void> _warmImage(String url) {
   final completer = Completer<void>();
-  final stream = CachedNetworkImageProvider(
-    url,
-  ).resolve(ImageConfiguration.empty);
+  final stream = CachedNetworkImageProvider(url)
+      .resolve(ImageConfiguration.empty);
   late final ImageStreamListener listener;
   void done() {
     if (!completer.isCompleted) completer.complete();

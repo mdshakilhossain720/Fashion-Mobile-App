@@ -24,7 +24,8 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
 
   /// Flips between light and dark, resolving `system` against [platform].
   void toggle(Brightness platform) {
-    final isDark = state == ThemeMode.dark ||
+    final isDark =
+        state == ThemeMode.dark ||
         (state == ThemeMode.system && platform == Brightness.dark);
     setMode(isDark ? ThemeMode.light : ThemeMode.dark);
   }

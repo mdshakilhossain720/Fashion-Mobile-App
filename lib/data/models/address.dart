@@ -34,52 +34,52 @@ class SavedAddress {
   final bool isDefault;
 
   String get singleLine => [
-        address,
-        area,
-        if (postalCode.isEmpty) city else '$city $postalCode',
-      ].join(', ');
+    address,
+    area,
+    if (postalCode.isEmpty) city else '$city $postalCode',
+  ].join(', ');
 
   ShippingAddress toShipping() => ShippingAddress(
-        fullName: fullName,
-        phone: phone,
-        address: address,
-        area: area,
-        city: city,
-      );
+    fullName: fullName,
+    phone: phone,
+    address: address,
+    area: area,
+    city: city,
+  );
 
   SavedAddress copyWith({bool? isDefault}) => SavedAddress(
-        id: id,
-        label: label,
-        fullName: fullName,
-        phone: phone,
-        address: address,
-        area: area,
-        city: city,
-        postalCode: postalCode,
-        isDefault: isDefault ?? this.isDefault,
-      );
+    id: id,
+    label: label,
+    fullName: fullName,
+    phone: phone,
+    address: address,
+    area: area,
+    city: city,
+    postalCode: postalCode,
+    isDefault: isDefault ?? this.isDefault,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'label': label.name,
-        'fullName': fullName,
-        'phone': phone,
-        'address': address,
-        'area': area,
-        'city': city,
-        'postalCode': postalCode,
-        'isDefault': isDefault,
-      };
+    'id': id,
+    'label': label.name,
+    'fullName': fullName,
+    'phone': phone,
+    'address': address,
+    'area': area,
+    'city': city,
+    'postalCode': postalCode,
+    'isDefault': isDefault,
+  };
 
   factory SavedAddress.fromJson(Map<String, dynamic> m) => SavedAddress(
-        id: m['id'] as String,
-        label: AddressLabel.values.asNameMap()[m['label']] ?? AddressLabel.other,
-        fullName: m['fullName'] as String,
-        phone: m['phone'] as String,
-        address: m['address'] as String,
-        area: m['area'] as String,
-        city: m['city'] as String,
-        postalCode: (m['postalCode'] as String?) ?? '',
-        isDefault: (m['isDefault'] as bool?) ?? false,
-      );
+    id: m['id'] as String,
+    label: AddressLabel.values.asNameMap()[m['label']] ?? AddressLabel.other,
+    fullName: m['fullName'] as String,
+    phone: m['phone'] as String,
+    address: m['address'] as String,
+    area: m['area'] as String,
+    city: m['city'] as String,
+    postalCode: (m['postalCode'] as String?) ?? '',
+    isDefault: (m['isDefault'] as bool?) ?? false,
+  );
 }

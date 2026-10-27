@@ -9,8 +9,8 @@ import '../../data/models/address.dart';
 /// whenever the list is non-empty.
 final addressesProvider =
     NotifierProvider<AddressesNotifier, List<SavedAddress>>(
-  AddressesNotifier.new,
-);
+      AddressesNotifier.new,
+    );
 
 final defaultAddressProvider = Provider<SavedAddress?>((ref) {
   for (final a in ref.watch(addressesProvider)) {
@@ -49,9 +49,8 @@ class AddressesNotifier extends Notifier<List<SavedAddress>> {
     _commit(next);
   }
 
-  void remove(String id) => _commit(
-        _withDefault(state.where((a) => a.id != id).toList(), null),
-      );
+  void remove(String id) =>
+      _commit(_withDefault(state.where((a) => a.id != id).toList(), null));
 
   /// Re-inserts a removed address (used by "Undo").
   void restore(SavedAddress address, int index) {
@@ -65,7 +64,8 @@ class AddressesNotifier extends Notifier<List<SavedAddress>> {
   /// first address so the invariant holds after removals.
   List<SavedAddress> _withDefault(List<SavedAddress> list, String? id) {
     if (list.isEmpty) return const [];
-    final target = id ??
+    final target =
+        id ??
         list.where((a) => a.isDefault).map((a) => a.id).firstOrNull ??
         list.first.id;
     return [for (final a in list) a.copyWith(isDefault: a.id == target)];
@@ -73,7 +73,9 @@ class AddressesNotifier extends Notifier<List<SavedAddress>> {
 
   void _commit(List<SavedAddress> next) {
     state = next;
-    ref.read(sharedPrefsProvider).setString(
+    ref
+        .read(sharedPrefsProvider)
+        .setString(
           PrefKeys.addresses,
           jsonEncode(next.map((a) => a.toJson()).toList()),
         );

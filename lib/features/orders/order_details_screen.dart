@@ -244,7 +244,9 @@ class _TrackingTimeline extends StatelessWidget {
                           child: Container(
                             width: 2,
                             margin: const EdgeInsets.symmetric(vertical: 2),
-                            color: i < order.trackingStep ? c.success : c.border,
+                            color: i < order.trackingStep
+                                ? c.success
+                                : c.border,
                           ),
                         ),
                     ],

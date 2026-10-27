@@ -5,8 +5,8 @@ import '../../data/models/content.dart';
 
 final notificationsProvider =
     NotifierProvider<NotificationsNotifier, List<AppNotification>>(
-  NotificationsNotifier.new,
-);
+      NotificationsNotifier.new,
+    );
 
 final unreadNotificationsProvider = Provider<int>(
   (ref) => ref.watch(notificationsProvider).where((n) => !n.read).length,

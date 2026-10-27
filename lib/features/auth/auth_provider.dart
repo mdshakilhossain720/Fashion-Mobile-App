@@ -29,10 +29,10 @@ class AuthNotifier extends Notifier<DemoUser?> {
     final name = local.isEmpty
         ? 'NOVA Member'
         : local
-            .split(' ')
-            .where((w) => w.isNotEmpty)
-            .map((w) => '${w[0].toUpperCase()}${w.substring(1)}')
-            .join(' ');
+              .split(' ')
+              .where((w) => w.isNotEmpty)
+              .map((w) => '${w[0].toUpperCase()}${w.substring(1)}')
+              .join(' ');
     _set(
       DemoUser(
         name: name,

@@ -115,13 +115,13 @@ class AppNotification {
   final bool read;
 
   AppNotification markRead() => AppNotification(
-        id: id,
-        title: title,
-        body: body,
-        time: time,
-        kind: kind,
-        read: true,
-      );
+    id: id,
+    title: title,
+    body: body,
+    time: time,
+    kind: kind,
+    read: true,
+  );
 }
 
 enum Gender {
@@ -178,24 +178,24 @@ class DemoUser {
   }
 
   Map<String, dynamic> toJson() => {
-        'name': name,
-        'email': email,
-        'phone': phone,
-        'avatar': avatarUrl,
-        'gender': gender?.name,
-        'dob': dateOfBirth?.toIso8601String(),
-        'since': memberSince?.toIso8601String(),
-      };
+    'name': name,
+    'email': email,
+    'phone': phone,
+    'avatar': avatarUrl,
+    'gender': gender?.name,
+    'dob': dateOfBirth?.toIso8601String(),
+    'since': memberSince?.toIso8601String(),
+  };
 
   factory DemoUser.fromJson(Map<String, dynamic> m) => DemoUser(
-        name: m['name'] as String,
-        email: m['email'] as String,
-        phone: (m['phone'] as String?) ?? '01712345678',
-        avatarUrl: m['avatar'] as String?,
-        gender: Gender.values.asNameMap()[m['gender']],
-        dateOfBirth: DateTime.tryParse((m['dob'] as String?) ?? ''),
-        memberSince: DateTime.tryParse((m['since'] as String?) ?? ''),
-      );
+    name: m['name'] as String,
+    email: m['email'] as String,
+    phone: (m['phone'] as String?) ?? '01712345678',
+    avatarUrl: m['avatar'] as String?,
+    gender: Gender.values.asNameMap()[m['gender']],
+    dateOfBirth: DateTime.tryParse((m['dob'] as String?) ?? ''),
+    memberSince: DateTime.tryParse((m['since'] as String?) ?? ''),
+  );
 
   String get initials {
     final parts = name.trim().split(RegExp(r'\s+'));

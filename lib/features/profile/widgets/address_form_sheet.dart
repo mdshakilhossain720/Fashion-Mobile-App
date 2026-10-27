@@ -14,11 +14,16 @@ import '../../auth/auth_provider.dart';
 import '../address_provider.dart';
 
 /// Opens the add/edit address form. Pass [existing] to edit.
-Future<void> showAddressForm(BuildContext context, {SavedAddress? existing}) {
-  return showModalBottomSheet<void>(
+/// Completes with the saved address, or `null` when dismissed.
+Future<SavedAddress?> showAddressForm(
+  BuildContext context, {
+  SavedAddress? existing,
+}) {
+  return showModalBottomSheet<SavedAddress>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
+    useRootNavigator: true,
     showDragHandle: true,
     builder: (_) => AddressFormSheet(existing: existing),
   );
@@ -74,21 +79,20 @@ class _AddressFormSheetState extends ConsumerState<AddressFormSheet> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
     final notifier = ref.read(addressesProvider.notifier);
-    await notifier.save(
-      SavedAddress(
-        id: widget.existing?.id ?? notifier.newId(),
-        label: _label,
-        fullName: _name.text.trim(),
-        phone: _phone.text.trim(),
-        address: _address.text.trim(),
-        area: _area.text.trim(),
-        city: _city.text.trim(),
-        postalCode: _postal.text.trim(),
-        isDefault: _isDefault,
-      ),
+    final address = SavedAddress(
+      id: widget.existing?.id ?? notifier.newId(),
+      label: _label,
+      fullName: _name.text.trim(),
+      phone: _phone.text.trim(),
+      address: _address.text.trim(),
+      area: _area.text.trim(),
+      city: _city.text.trim(),
+      postalCode: _postal.text.trim(),
+      isDefault: _isDefault,
     );
+    await notifier.save(address);
     if (!mounted) return;
-    Navigator.of(context).pop();
+    Navigator.of(context).pop(address);
     showAppSnack(
       context,
       _editing ? 'Address updated' : 'Address saved',

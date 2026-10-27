@@ -27,19 +27,20 @@ class ListingScope {
 }
 
 /// Products before user filters are applied.
-final scopeProductsProvider = Provider.family<List<Product>, ListingScope>(
-  (ref, scope) {
-    final repo = ref.watch(productRepositoryProvider);
-    return scope.category != null
-        ? repo.byCategory(scope.category!)
-        : repo.section(scope.section!);
-  },
-);
+final scopeProductsProvider = Provider.family<List<Product>, ListingScope>((
+  ref,
+  scope,
+) {
+  final repo = ref.watch(productRepositoryProvider);
+  return scope.category != null
+      ? repo.byCategory(scope.category!)
+      : repo.section(scope.section!);
+});
 
 final productFilterProvider = NotifierProvider.autoDispose
     .family<ProductFilterNotifier, ProductFilter, ListingScope>(
-  ProductFilterNotifier.new,
-);
+      ProductFilterNotifier.new,
+    );
 
 class ProductFilterNotifier extends Notifier<ProductFilter> {
   ProductFilterNotifier(this.scope);
@@ -61,12 +62,12 @@ class ProductFilterNotifier extends Notifier<ProductFilter> {
 
   /// Replaces sheet-level filters (price, size, colour, rating).
   void applySheet(ProductFilter draft) => state = state.copyWith(
-        minPrice: draft.minPrice,
-        maxPrice: draft.maxPrice,
-        sizes: draft.sizes,
-        colors: draft.colors,
-        minRating: draft.minRating,
-      );
+    minPrice: draft.minPrice,
+    maxPrice: draft.maxPrice,
+    sizes: draft.sizes,
+    colors: draft.colors,
+    minRating: draft.minRating,
+  );
 
   void removeSize(String s) =>
       state = state.copyWith(sizes: {...state.sizes}..remove(s));
@@ -75,22 +76,22 @@ class ProductFilterNotifier extends Notifier<ProductFilter> {
       state = state.copyWith(colors: {...state.colors}..remove(c));
 
   void clearPrice() => state = state.copyWith(
-        minPrice: 0,
-        maxPrice: ProductFilter.maxPriceBound,
-      );
+    minPrice: 0,
+    maxPrice: ProductFilter.maxPriceBound,
+  );
 
   void clearRating() => state = state.copyWith(minRating: 0);
 
   void clearAll() => state = ProductFilter(sort: state.sort);
 }
 
-final filteredProductsProvider =
-    Provider.autoDispose.family<List<Product>, ListingScope>((ref, scope) {
-  final repo = ref.watch(productRepositoryProvider);
-  final source = ref.watch(scopeProductsProvider(scope));
-  final filter = ref.watch(productFilterProvider(scope));
-  return repo.apply(source, filter);
-});
+final filteredProductsProvider = Provider.autoDispose
+    .family<List<Product>, ListingScope>((ref, scope) {
+      final repo = ref.watch(productRepositoryProvider);
+      final source = ref.watch(scopeProductsProvider(scope));
+      final filter = ref.watch(productFilterProvider(scope));
+      return repo.apply(source, filter);
+    });
 
 // ---------------------------------------------------------------------------
 // Pagination ("Load more" demo)
@@ -103,8 +104,8 @@ class PageState {
 
 final listingPageProvider = NotifierProvider.autoDispose
     .family<ListingPageNotifier, PageState, ListingScope>(
-  ListingPageNotifier.new,
-);
+      ListingPageNotifier.new,
+    );
 
 class ListingPageNotifier extends Notifier<PageState> {
   ListingPageNotifier(this.scope);

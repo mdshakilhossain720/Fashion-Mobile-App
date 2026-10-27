@@ -50,9 +50,13 @@ class CartNotifier extends Notifier<List<CartItem>> {
     final item = CartItem(
       product: product,
       quantity: quantity,
-      size: size ??
-          (product.availableSizes.isEmpty ? null : product.availableSizes.first),
-      colorName: colorName ??
+      size:
+          size ??
+          (product.availableSizes.isEmpty
+              ? null
+              : product.availableSizes.first),
+      colorName:
+          colorName ??
           (product.availableColors.isEmpty
               ? null
               : product.availableColors.first.name),
@@ -106,7 +110,9 @@ class CartNotifier extends Notifier<List<CartItem>> {
     _persist();
   }
 
-  void _persist() => ref.read(sharedPrefsProvider).setString(
+  void _persist() => ref
+      .read(sharedPrefsProvider)
+      .setString(
         PrefKeys.cart,
         jsonEncode(state.map((i) => i.toJson()).toList()),
       );
@@ -128,7 +134,7 @@ class CouponNotifier extends Notifier<String?> {
     final normalized = code.trim().toUpperCase();
     if (normalized.isEmpty) return 'Enter a coupon code';
     if (!mockCoupons.containsKey(normalized)) {
-      return 'This code is not valid. Try NOVA10';
+      return 'This code is not valid. Try SAVE10';
     }
     if (normalized == 'WELCOME200' && subtotal < 1500) {
       return 'Spend ৳1,500 or more to use WELCOME200';
@@ -177,12 +183,13 @@ CartSummary computeSummary(
   final count = items.fold(0, (sum, i) => sum + i.quantity);
 
   var shipping = deliveryFee ?? AppConstants.standardShipping;
-  final qualifiesFree = subtotal >= AppConstants.freeShippingThreshold &&
+  final qualifiesFree =
+      subtotal >= AppConstants.freeShippingThreshold &&
       shipping <= AppConstants.standardShipping;
   if (subtotal == 0 || qualifiesFree || coupon == 'FREESHIP') shipping = 0;
 
   final discount = switch (coupon) {
-    'NOVA10' => (subtotal * 0.10).round(),
+    'SAVE10' || 'NOVA10' => (subtotal * 0.10).round(),
     'WELCOME200' => subtotal >= 1500 ? 200 : 0,
     _ => 0,
   };

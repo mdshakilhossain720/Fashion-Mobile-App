@@ -5,7 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../data/models/category.dart';
 import '../../data/repositories/product_repository.dart';
 import '../../features/auth/auth_provider.dart';
+import '../../features/cart/cart_screen.dart';
 import '../../features/categories/categories_screen.dart';
+import '../../features/checkout/checkout_screen.dart';
+import '../../features/checkout/order_confirmation_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/orders/order_details_screen.dart';
 import '../../features/orders/order_history_screen.dart';
@@ -17,7 +20,6 @@ import '../../features/profile/profile_screen.dart';
 import '../../features/search/search_screen.dart';
 import '../../features/shell/main_shell.dart';
 import '../../features/shell/not_found_screen.dart';
-import '../../features/shell/placeholder_screen.dart';
 import '../../features/splash/splash_screen.dart';
 import '../../features/wishlist/wishlist_screen.dart';
 import 'routes.dart';
@@ -72,39 +74,34 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          // TODO: replace placeholder with CartScreen and restore the
-          // checkout/success sub-routes below.
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: Routes.cart,
-                builder: (_, _) => const PlaceholderScreen(
-                  title: 'Cart',
-                  icon: PlaceholderIcons.cart,
-                ),
+                builder: (_, _) => const CartScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'checkout',
+                    parentNavigatorKey: _rootKey,
+                    builder: (_, _) => const CheckoutScreen(),
+                  ),
+                  GoRoute(
+                    path: 'success/:orderId',
+                    parentNavigatorKey: _rootKey,
+                    pageBuilder: (_, s) => CustomTransitionPage(
+                      key: s.pageKey,
+                      transitionDuration: const Duration(milliseconds: 400),
+                      transitionsBuilder: (_, animation, _, child) =>
+                          FadeTransition(opacity: animation, child: child),
+                      child: OrderConfirmationScreen(
+                        orderId: s.pathParameters['orderId']!,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-          // StatefulShellBranch(routes: [
-          //   GoRoute(
-          //     path: Routes.cart,
-          //     builder: (_, _) => const CartScreen(),
-          //     routes: [
-          //       GoRoute(
-          //         path: 'checkout',
-          //         parentNavigatorKey: _rootKey,
-          //         builder: (_, _) => const CheckoutScreen(),
-          //       ),
-          //       GoRoute(
-          //         path: 'success/:orderId',
-          //         parentNavigatorKey: _rootKey,
-          //         builder: (_, s) => OrderConfirmationScreen(
-          //           orderId: s.pathParameters['orderId']!,
-          //         ),
-          //       ),
-          //     ],
-          //   ),
-          // ]),
           StatefulShellBranch(
             routes: [
               GoRoute(

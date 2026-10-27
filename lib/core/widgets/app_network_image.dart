@@ -102,10 +102,8 @@ class _ImageFallback extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     'NOVA',
-                    style: AppTheme.display(context.text.labelLarge).copyWith(
-                      color: c.textSecondary,
-                      letterSpacing: 4,
-                    ),
+                    style: AppTheme.display(context.text.labelLarge)
+                        .copyWith(color: c.textSecondary, letterSpacing: 4),
                   ),
                 ],
               ),

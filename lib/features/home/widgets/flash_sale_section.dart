@@ -15,8 +15,9 @@ class FlashSaleSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final products =
-        ref.watch(productRepositoryProvider).section(ProductSection.flashSale);
+    final products = ref
+        .watch(productRepositoryProvider)
+        .section(ProductSection.flashSale);
 
     return ProductCarousel(
       title: 'Flash Sale',
@@ -44,26 +45,26 @@ class _Countdown extends ConsumerWidget {
     ];
 
     Widget box(String v) => Container(
-          constraints: const BoxConstraints(minWidth: 24),
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
-          decoration: BoxDecoration(
-            color: c.sale,
-            borderRadius: BorderRadius.circular(6),
-          ),
-          child: Text(
-            v,
-            textAlign: TextAlign.center,
-            style: context.text.labelMedium?.copyWith(
-              color: Colors.white,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
-          ),
-        );
+      constraints: const BoxConstraints(minWidth: 24),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
+      decoration: BoxDecoration(
+        color: c.sale,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        v,
+        textAlign: TextAlign.center,
+        style: context.text.labelMedium?.copyWith(
+          color: Colors.white,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
+      ),
+    );
 
     Widget colon() => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 2),
-          child: Text(':', style: context.text.labelMedium),
-        );
+      padding: const EdgeInsets.symmetric(horizontal: 2),
+      child: Text(':', style: context.text.labelMedium),
+    );
 
     return Semantics(
       label: 'Ends in ${parts.join(':')}',

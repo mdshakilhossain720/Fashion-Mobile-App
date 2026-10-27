@@ -26,17 +26,19 @@ class QuantitySelector extends StatelessWidget {
     final dim = compact ? 30.0 : 40.0;
 
     Widget button(IconData icon, bool enabled, int next) => InkResponse(
-          onTap: enabled ? () => onChanged(next) : null,
-          radius: dim / 2,
-          child: SizedBox.square(
-            dimension: dim,
-            child: Icon(
-              icon,
-              size: compact ? 14 : 16,
-              color: enabled ? c.textPrimary : c.textSecondary.withValues(alpha: 0.4),
-            ),
-          ),
-        );
+      onTap: enabled ? () => onChanged(next) : null,
+      radius: dim / 2,
+      child: SizedBox.square(
+        dimension: dim,
+        child: Icon(
+          icon,
+          size: compact ? 14 : 16,
+          color: enabled
+              ? c.textPrimary
+              : c.textSecondary.withValues(alpha: 0.4),
+        ),
+      ),
+    );
 
     return Container(
       decoration: BoxDecoration(

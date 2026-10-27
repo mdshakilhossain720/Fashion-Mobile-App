@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -20,8 +23,9 @@ import '../../core/widgets/wishlist_button.dart';
 import '../../data/mock/mock_content.dart';
 import '../../data/models/product.dart';
 import '../../data/repositories/product_repository.dart';
-import '../cart/cart_actions.dart';
+import '../../core/widgets/animated_count_badge.dart';
 import '../cart/cart_provider.dart';
+import '../cart/widgets/cart_widgets.dart';
 import '../home/widgets/editorial_sections.dart';
 import '../shell/not_found_screen.dart';
 import 'providers/product_selection_provider.dart';
@@ -143,9 +147,9 @@ class _Divider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Padding(
-        padding: EdgeInsets.symmetric(vertical: AppSpacing.xl),
-        child: Divider(),
-      );
+    padding: EdgeInsets.symmetric(vertical: AppSpacing.xl),
+    child: Divider(),
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -170,10 +174,10 @@ class _GalleryState extends ConsumerState<_Gallery> {
   }
 
   void _goTo(int i) => _page.animateToPage(
-        i,
-        duration: AppDurations.medium,
-        curve: Curves.easeOutCubic,
-      );
+    i,
+    duration: AppDurations.medium,
+    curve: Curves.easeOutCubic,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -213,6 +217,8 @@ class _GalleryState extends ConsumerState<_Gallery> {
                           : context.go(Routes.home),
                     ),
                     const Spacer(),
+                    const _BagButton(),
+                    const SizedBox(width: AppSpacing.sm),
                     CircleIconButton(
                       icon: LucideIcons.share2,
                       tooltip: 'Share',
@@ -249,8 +255,10 @@ class _GalleryState extends ConsumerState<_Gallery> {
                     ),
                     child: Text(
                       '${selection.imageIndex + 1} / ${images.length}',
-                      style: context.text.labelSmall
-                          ?.copyWith(color: Colors.white, letterSpacing: 0.5),
+                      style: context.text.labelSmall?.copyWith(
+                        color: Colors.white,
+                        letterSpacing: 0.5,
+                      ),
                     ),
                   ),
                 ),
@@ -314,8 +322,8 @@ class _StockPill extends StatelessWidget {
     final color = product.stock == 0
         ? c.sale
         : product.isLowStock
-            ? const Color(0xFFD08A2C)
-            : c.success;
+        ? const Color(0xFFD08A2C)
+        : c.success;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -346,7 +354,8 @@ class _VariantSelectors extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(productSelectionProvider(product.id));
     final n = ref.read(productSelectionProvider(product.id).notifier);
-    final colorName = s.colorName ??
+    final colorName =
+        s.colorName ??
         (product.availableColors.isEmpty
             ? null
             : product.availableColors.first.name);
@@ -404,8 +413,9 @@ class _VariantSelectors extends ConsumerWidget {
                     padding: const EdgeInsets.only(top: AppSpacing.sm),
                     child: Text(
                       'Please select a size',
-                      style: context.text.bodySmall
-                          ?.copyWith(color: context.colors.sale),
+                      style: context.text.bodySmall?.copyWith(
+                        color: context.colors.sale,
+                      ),
                     ),
                   )
                 : const SizedBox(width: double.infinity),
@@ -415,10 +425,7 @@ class _VariantSelectors extends ConsumerWidget {
         Row(
           children: [
             const Expanded(child: _Label('Quantity')),
-            QuantitySelector(
-              quantity: s.quantity,
-              onChanged: n.setQuantity,
-            ),
+            QuantitySelector(quantity: s.quantity, onChanged: n.setQuantity),
           ],
         ),
       ],
@@ -498,8 +505,9 @@ class _Label extends StatelessWidget {
           if (value != null)
             TextSpan(
               text: '  ·  $value',
-              style: context.text.bodyMedium
-                  ?.copyWith(color: context.colors.textSecondary),
+              style: context.text.bodyMedium?.copyWith(
+                color: context.colors.textSecondary,
+              ),
             ),
         ],
       ),
@@ -579,17 +587,18 @@ class _DeliveryInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     const items = [
-      (LucideIcons.truck, 'Delivery in Dhaka', '1–2 days · Outside Dhaka 3–5 days'),
+      (
+        LucideIcons.truck,
+        'Delivery in Dhaka',
+        '1–2 days · Outside Dhaka 3–5 days',
+      ),
       (LucideIcons.banknote, 'Cash on Delivery', 'Available nationwide'),
       (LucideIcons.rotateCcw, '7-day easy returns', 'Unworn items with tags'),
       (LucideIcons.badgeCheck, '100% authentic', 'Quality checked by NOVA'),
     ];
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadius.card,
-      ),
+      decoration: BoxDecoration(color: c.surface, borderRadius: AppRadius.card),
       child: Column(
         children: [
           for (var i = 0; i < items.length; i++) ...[
@@ -658,8 +667,10 @@ class _ReviewsBlock extends StatelessWidget {
                 ),
                 RatingStars(rating: product.rating, size: 14),
                 const SizedBox(height: 4),
-                Text('${product.reviewCount} reviews',
-                    style: context.text.bodySmall),
+                Text(
+                  '${product.reviewCount} reviews',
+                  style: context.text.bodySmall,
+                ),
               ],
             ),
             const SizedBox(width: AppSpacing.xl),
@@ -673,7 +684,10 @@ class _ReviewsBlock extends StatelessWidget {
                         children: [
                           SizedBox(
                             width: 14,
-                            child: Text('${5 - i}', style: context.text.bodySmall),
+                            child: Text(
+                              '${5 - i}',
+                              style: context.text.bodySmall,
+                            ),
                           ),
                           Expanded(
                             child: ClipRRect(
@@ -708,37 +722,91 @@ class _ReviewsBlock extends StatelessWidget {
 // ---------------------------------------------------------------------------
 // Sticky purchase bar
 
-class _PurchaseBar extends ConsumerWidget {
+/// Bag shortcut with a live count, since the tab bar is hidden here.
+class _BagButton extends ConsumerWidget {
+  const _BagButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return AnimatedCountBadge(
+      count: ref.watch(cartCountProvider),
+      offset: const Offset(2, -2),
+      child: CircleIconButton(
+        icon: LucideIcons.shoppingBag,
+        tooltip: 'My Bag',
+        elevated: true,
+        background: context.colors.surfaceElevated,
+        onPressed: () => context.go(Routes.cart),
+      ),
+    );
+  }
+}
+
+class _PurchaseBar extends ConsumerStatefulWidget {
   const _PurchaseBar({required this.product});
 
   final Product product;
 
+  @override
+  ConsumerState<_PurchaseBar> createState() => _PurchaseBarState();
+}
+
+class _PurchaseBarState extends ConsumerState<_PurchaseBar> {
+  /// Briefly true after adding, to show the "Added" button state.
+  bool _added = false;
+  Timer? _reset;
+
+  Product get product => widget.product;
+
+  @override
+  void dispose() {
+    _reset?.cancel();
+    super.dispose();
+  }
+
   /// Returns false (and flags the UI) when a required size is missing.
-  bool _validate(WidgetRef ref, BuildContext context) {
+  bool _validate() {
     final s = ref.read(productSelectionProvider(product.id));
     if (product.availableSizes.isNotEmpty && s.size == null) {
       ref.read(productSelectionProvider(product.id).notifier).flagMissingSize();
-      showAppSnack(context, 'Please select a size first',
-          icon: LucideIcons.ruler);
+      showAppSnack(
+        context,
+        'Please select a size first',
+        icon: LucideIcons.ruler,
+      );
       return false;
     }
     return true;
   }
 
-  void _add(WidgetRef ref, BuildContext context) {
+  void _add() {
+    if (!_validate()) return;
     final s = ref.read(productSelectionProvider(product.id));
-    addToCartWithFeedback(
+    final colorName =
+        s.colorName ??
+        (product.availableColors.isEmpty
+            ? null
+            : product.availableColors.first.name);
+    ref
+        .read(cartProvider.notifier)
+        .add(product, quantity: s.quantity, size: s.size, colorName: colorName);
+    HapticFeedback.mediumImpact();
+    setState(() => _added = true);
+    _reset?.cancel();
+    _reset = Timer(const Duration(milliseconds: 1600), () {
+      if (mounted) setState(() => _added = false);
+    });
+    showAddedToBagSheet(
       context,
-      ref,
-      product,
+      product: product,
       quantity: s.quantity,
       size: s.size,
-      colorName: s.colorName,
+      colorName: colorName,
     );
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final c = context.colors;
     final qty = ref.watch(
       productSelectionProvider(product.id).select((s) => s.quantity),
@@ -777,15 +845,9 @@ class _PurchaseBar extends ConsumerWidget {
             ),
             const SizedBox(width: AppSpacing.lg),
             Expanded(
-              child: CustomPrimaryButton(
-                label: 'Add to Cart',
-                icon: LucideIcons.shoppingBag,
-                variant: ButtonVariant.outlined,
-                onPressed: soldOut
-                    ? null
-                    : () {
-                        if (_validate(ref, context)) _add(ref, context);
-                      },
+              child: _AddToBagButton(
+                added: _added,
+                onPressed: soldOut ? null : _add,
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -795,20 +857,107 @@ class _PurchaseBar extends ConsumerWidget {
                 onPressed: soldOut
                     ? null
                     : () {
-                        if (!_validate(ref, context)) return;
-                        final s = ref.read(productSelectionProvider(product.id));
-                        ref.read(cartProvider.notifier).add(
+                        if (!_validate()) return;
+                        final s = ref.read(
+                          productSelectionProvider(product.id),
+                        );
+                        ref
+                            .read(cartProvider.notifier)
+                            .add(
                               product,
                               quantity: s.quantity,
                               size: s.size,
                               colorName: s.colorName,
                             );
                         // Demo flow: straight to the checkout UI.
-                        context.go(Routes.checkout);
+                        context.push(Routes.checkout);
                       },
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Outlined "Add to Cart" that briefly turns into a filled "Added" state.
+class _AddToBagButton extends StatefulWidget {
+  const _AddToBagButton({required this.added, required this.onPressed});
+
+  final bool added;
+  final VoidCallback? onPressed;
+
+  @override
+  State<_AddToBagButton> createState() => _AddToBagButtonState();
+}
+
+class _AddToBagButtonState extends State<_AddToBagButton> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final added = widget.added;
+    final enabled = widget.onPressed != null;
+    final fg = added
+        ? Colors.white
+        : enabled
+        ? c.textPrimary
+        : c.textSecondary;
+
+    return AnimatedScale(
+      scale: _pressed ? 0.96 : 1,
+      duration: AppDurations.fast,
+      child: AnimatedContainer(
+        duration: AppDurations.medium,
+        curve: Curves.easeOutCubic,
+        height: 52,
+        decoration: BoxDecoration(
+          color: added ? c.success : Colors.transparent,
+          borderRadius: AppRadius.field,
+          border: Border.all(
+            color: added
+                ? c.success
+                : enabled
+                ? c.textPrimary.withValues(alpha: 0.85)
+                : c.border,
+          ),
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            borderRadius: AppRadius.field,
+            onTap: widget.onPressed,
+            onHighlightChanged: (v) => setState(() => _pressed = v),
+            child: AnimatedSwitcher(
+              duration: AppDurations.medium,
+              transitionBuilder: (child, a) => FadeTransition(
+                opacity: a,
+                child: ScaleTransition(scale: a, child: child),
+              ),
+              child: Row(
+                key: ValueKey(added),
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    added ? LucideIcons.check : LucideIcons.shoppingBag,
+                    size: 18,
+                    color: fg,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Flexible(
+                    child: Text(
+                      added ? 'Added' : 'Add to Cart',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.labelLarge?.copyWith(color: fg),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );

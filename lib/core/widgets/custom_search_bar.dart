@@ -52,7 +52,11 @@ class CustomSearchBar extends StatelessWidget {
         decoration: InputDecoration(
           hintText: hint,
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
-          prefixIcon: Icon(LucideIcons.search, size: 19, color: c.textSecondary),
+          prefixIcon: Icon(
+            LucideIcons.search,
+            size: 19,
+            color: c.textSecondary,
+          ),
           suffixIcon: hasClear
               ? ValueListenableBuilder<TextEditingValue>(
                   valueListenable: controller!,

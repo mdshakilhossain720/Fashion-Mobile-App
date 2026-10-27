@@ -310,6 +310,7 @@ final mockNotifications = <AppNotification>[
 ];
 
 const mockCoupons = <String, String>{
+  'SAVE10': '10% off your order · demo code',
   'NOVA10': '10% off your order',
   'WELCOME200': '৳200 off orders over ৳1,500',
   'FREESHIP': 'Free delivery on this order',

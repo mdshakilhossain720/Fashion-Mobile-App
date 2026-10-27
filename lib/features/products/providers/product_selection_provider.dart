@@ -35,8 +35,8 @@ class ProductSelection {
 
 final productSelectionProvider = NotifierProvider.autoDispose
     .family<ProductSelectionNotifier, ProductSelection, String>(
-  ProductSelectionNotifier.new,
-);
+      ProductSelectionNotifier.new,
+    );
 
 class ProductSelectionNotifier extends Notifier<ProductSelection> {
   ProductSelectionNotifier(this.productId);

@@ -118,24 +118,25 @@ class ProductRepository {
       mockProducts.where((p) => p.category == id).toList();
 
   List<Product> section(ProductSection section) => switch (section) {
-        ProductSection.all => mockProducts,
-        ProductSection.flashSale =>
-          mockProducts.where((p) => p.isFlashSale).toList(),
-        ProductSection.newArrivals =>
-          mockProducts.where((p) => p.isNew).toList(),
-        ProductSection.bestSellers =>
-          mockProducts.where((p) => p.isBestSeller).toList(),
-        ProductSection.trending =>
-          mockProducts.where((p) => p.isTrending).toList(),
-        ProductSection.popular => [...mockProducts]
-          ..sort((a, b) => b.reviewCount.compareTo(a.reviewCount)),
-      };
+    ProductSection.all => mockProducts,
+    ProductSection.flashSale =>
+      mockProducts.where((p) => p.isFlashSale).toList(),
+    ProductSection.newArrivals => mockProducts.where((p) => p.isNew).toList(),
+    ProductSection.bestSellers =>
+      mockProducts.where((p) => p.isBestSeller).toList(),
+    ProductSection.trending => mockProducts.where((p) => p.isTrending).toList(),
+    ProductSection.popular => [
+      ...mockProducts,
+    ]..sort((a, b) => b.reviewCount.compareTo(a.reviewCount)),
+  };
 
   List<Product> related(Product product, {int limit = 6}) {
-    final same = mockProducts
-        .where((p) => p.category == product.category && p.id != product.id);
-    final others = mockProducts
-        .where((p) => p.category != product.category && p.isTrending);
+    final same = mockProducts.where(
+      (p) => p.category == product.category && p.id != product.id,
+    );
+    final others = mockProducts.where(
+      (p) => p.category != product.category && p.isTrending,
+    );
     return [...same, ...others].take(limit).toList();
   }
 

@@ -61,13 +61,9 @@ class RatingStars extends StatelessWidget {
         final icon = fill >= 1
             ? Icons.star_rounded
             : fill >= 0.5
-                ? Icons.star_half_rounded
-                : Icons.star_outline_rounded;
-        return Icon(
-          icon,
-          size: size,
-          color: fill > 0 ? c.star : c.border,
-        );
+            ? Icons.star_half_rounded
+            : Icons.star_outline_rounded;
+        return Icon(icon, size: size, color: fill > 0 ? c.star : c.border);
       }),
     );
   }

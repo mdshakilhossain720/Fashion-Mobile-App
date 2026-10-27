@@ -42,12 +42,12 @@ class AppHeader extends ConsumerWidget {
                       AppConstants.appName,
                       style: AppTheme.display(context.text.headlineMedium)
                           .copyWith(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 7,
-                        color: c.textPrimary,
-                        height: 1,
-                      ),
+                            fontSize: 28,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 7,
+                            color: c.textPrimary,
+                            height: 1,
+                          ),
                     ),
                     const SizedBox(height: 4),
                     Text(

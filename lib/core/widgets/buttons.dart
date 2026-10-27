@@ -47,7 +47,11 @@ class CustomPrimaryButton extends StatelessWidget {
                   const SizedBox(width: AppSpacing.sm),
                 ],
                 Flexible(
-                  child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ],
             ),

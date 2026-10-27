@@ -17,7 +17,8 @@ class NotFoundScreen extends StatelessWidget {
       body: EmptyStateWidget(
         icon: LucideIcons.compass,
         title: 'Page not found',
-        message: "We couldn't find ${path ?? 'that page'}. "
+        message:
+            "We couldn't find ${path ?? 'that page'}. "
             "Let's get you back to something beautiful.",
         actionLabel: 'Back to Home',
         onAction: () => context.go(Routes.home),

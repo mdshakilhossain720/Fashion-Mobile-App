@@ -38,8 +38,7 @@ class ProfileScreen extends ConsumerWidget {
           ? EmptyStateWidget(
               icon: LucideIcons.userRound,
               title: 'Sign in to your account',
-              message:
-                  'Track orders, save addresses and keep your wishlist in sync.',
+              message: 'Track orders, save addresses and keep your wishlist in sync.',
               actionLabel: 'Sign In',
               onAction: () => showSignInSheet(context),
             )
@@ -55,11 +54,7 @@ class ProfileScreen extends ConsumerWidget {
                   gap,
                   const _RecentOrders(),
                 ];
-                final secondary = [
-                  const _Addresses(),
-                  gap,
-                  const _Settings(),
-                ];
+                final secondary = [const _Addresses(), gap, const _Settings()];
 
                 return SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(
@@ -427,7 +422,8 @@ class _Settings extends ConsumerWidget {
     final ok = await confirmAction(
       context,
       title: 'Log out?',
-      message: 'You can sign back in any time. Your bag and wishlist stay '
+      message:
+          'You can sign back in any time. Your bag and wishlist stay '
           'on this device.',
       confirmLabel: 'Log Out',
       destructive: true,

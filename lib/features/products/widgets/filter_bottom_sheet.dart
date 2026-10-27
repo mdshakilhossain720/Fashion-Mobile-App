@@ -45,7 +45,8 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
     final resultCount = repo.apply(source, _draft).length;
 
     // Offer only the variants that exist in this listing.
-    final sizes = <String>{for (final p in source) ...p.availableSizes}.toList();
+    final sizes = <String>{for (final p in source) ...p.availableSizes}
+        .toList();
     final colors = <String, ProductColor>{
       for (final p in source)
         for (final col in p.availableColors) col.name: col,
@@ -69,12 +70,14 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
                   child: Text('Filters', style: context.text.headlineSmall),
                 ),
                 TextButton(
-                  onPressed: () => _set(ProductFilter(
-                    query: _draft.query,
-                    categories: _draft.categories,
-                    types: _draft.types,
-                    sort: _draft.sort,
-                  )),
+                  onPressed: () => _set(
+                    ProductFilter(
+                      query: _draft.query,
+                      categories: _draft.categories,
+                      types: _draft.types,
+                      sort: _draft.sort,
+                    ),
+                  ),
                   child: const Text('Reset'),
                 ),
               ],
@@ -87,7 +90,8 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
               children: [
                 _Title(
                   'Price range',
-                  trailing: '${formatBdt(_draft.minPrice)} – '
+                  trailing:
+                      '${formatBdt(_draft.minPrice)} – '
                       '${formatBdt(_draft.maxPrice)}'
                       '${_draft.maxPrice == ProductFilter.maxPriceBound ? '+' : ''}',
                 ),
@@ -99,10 +103,12 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
                   min: 0,
                   max: ProductFilter.maxPriceBound.toDouble(),
                   divisions: ProductFilter.maxPriceBound ~/ 100,
-                  onChanged: (v) => _set(_draft.copyWith(
-                    minPrice: v.start.round(),
-                    maxPrice: v.end.round(),
-                  )),
+                  onChanged: (v) => _set(
+                    _draft.copyWith(
+                      minPrice: v.start.round(),
+                      maxPrice: v.end.round(),
+                    ),
+                  ),
                 ),
                 if (sizes.isNotEmpty) ...[
                   const _Title('Size'),
@@ -114,9 +120,9 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
                         SelectChip(
                           label: s,
                           selected: _draft.sizes.contains(s),
-                          onTap: () => _set(_draft.copyWith(
-                            sizes: _toggle(_draft.sizes, s),
-                          )),
+                          onTap: () => _set(
+                            _draft.copyWith(sizes: _toggle(_draft.sizes, s)),
+                          ),
                         ),
                     ],
                   ),
@@ -131,9 +137,11 @@ class _FilterBottomSheetState extends ConsumerState<FilterBottomSheet> {
                         ColorSwatchOption(
                           color: col,
                           selected: _draft.colors.contains(col.name),
-                          onTap: () => _set(_draft.copyWith(
-                            colors: _toggle(_draft.colors, col.name),
-                          )),
+                          onTap: () => _set(
+                            _draft.copyWith(
+                              colors: _toggle(_draft.colors, col.name),
+                            ),
+                          ),
                         ),
                     ],
                   ),
@@ -204,11 +212,9 @@ class _Title extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(text, style: context.text.titleMedium)),
-          if (trailing != null)
-            Text(trailing!, style: context.text.bodySmall),
+          if (trailing != null) Text(trailing!, style: context.text.bodySmall),
         ],
       ),
     );
   }
 }
-

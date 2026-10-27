@@ -89,13 +89,17 @@ class _HeroCarouselState extends ConsumerState<HeroCarousel> {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        _Dots(count: mockBanners.length, index: index, onTap: (i) {
-          _controller.animateToPage(
-            i,
-            duration: AppDurations.slow,
-            curve: Curves.easeInOutCubic,
-          );
-        }),
+        _Dots(
+          count: mockBanners.length,
+          index: index,
+          onTap: (i) {
+            _controller.animateToPage(
+              i,
+              duration: AppDurations.slow,
+              curve: Curves.easeInOutCubic,
+            );
+          },
+        ),
       ],
     );
   }
@@ -112,10 +116,8 @@ class _HeroSlide extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     void open() => context.push(
-          slide.category == null
-              ? Routes.shop
-              : Routes.collection(slide.category!),
-        );
+      slide.category == null ? Routes.shop : Routes.collection(slide.category!),
+    );
 
     return GestureDetector(
       onTap: open,
@@ -163,19 +165,20 @@ class _HeroSlide extends StatelessWidget {
                         maxLines: 2,
                         style: AppTheme.display(context.text.displaySmall)
                             .copyWith(
-                          color: Colors.white,
-                          fontSize: 32,
-                          fontWeight: FontWeight.w600,
-                          height: 1.1,
-                        ),
+                              color: Colors.white,
+                              fontSize: 32,
+                              fontWeight: FontWeight.w600,
+                              height: 1.1,
+                            ),
                       ),
                       const SizedBox(height: AppSpacing.sm),
                       Text(
                         slide.subtitle,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: context.text.bodyMedium
-                            ?.copyWith(color: Colors.white70),
+                        style: context.text.bodyMedium?.copyWith(
+                          color: Colors.white70,
+                        ),
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       FilledButton.icon(

@@ -19,16 +19,16 @@ void addToCartWithFeedback(
   String? colorName,
 }) {
   if (product.stock == 0) {
-    showAppSnack(context, '${product.name} is out of stock',
-        icon: LucideIcons.circleAlert);
+    showAppSnack(
+      context,
+      '${product.name} is out of stock',
+      icon: LucideIcons.circleAlert,
+    );
     return;
   }
-  ref.read(cartProvider.notifier).add(
-        product,
-        quantity: quantity,
-        size: size,
-        colorName: colorName,
-      );
+  ref
+      .read(cartProvider.notifier)
+      .add(product, quantity: quantity, size: size, colorName: colorName);
   showAppSnack(
     context,
     'Added to bag · ${product.name}',

@@ -123,8 +123,9 @@ class _ShopAllBanner extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             '$count pieces across 9 collections',
-                            style: context.text.bodySmall
-                                ?.copyWith(color: Colors.white70),
+                            style: context.text.bodySmall?.copyWith(
+                              color: Colors.white70,
+                            ),
                           ),
                         ],
                       ),

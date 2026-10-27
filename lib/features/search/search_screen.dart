@@ -86,41 +86,41 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         child: query.trim().isEmpty
             ? _Suggestions(key: const ValueKey('suggest'), onPick: _search)
             : results.isEmpty
-                ? EmptyStateWidget(
-                    key: const ValueKey('empty'),
-                    icon: LucideIcons.searchX,
-                    title: 'No results for “$query”',
-                    message:
-                        'Check the spelling or try something broader like '
-                        '“shirt”, “saree” or “attar”.',
-                    actionLabel: 'Browse Shop All',
-                    onAction: () => context.push(Routes.shop),
-                  )
-                : CustomScrollView(
-                    key: const ValueKey('results'),
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    slivers: [
-                      SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(
-                          AppSpacing.page,
-                          AppSpacing.md,
-                          AppSpacing.page,
-                          AppSpacing.md,
-                        ),
-                        sliver: SliverToBoxAdapter(
-                          child: Text(
-                            '${results.length} result${results.length == 1 ? '' : 's'} for “$query”',
-                            style: context.text.bodySmall,
-                          ),
-                        ),
+            ? EmptyStateWidget(
+                key: const ValueKey('empty'),
+                icon: LucideIcons.searchX,
+                title: 'No results for “$query”',
+                message:
+                    'Check the spelling or try something broader like '
+                    '“shirt”, “saree” or “attar”.',
+                actionLabel: 'Browse Shop All',
+                onAction: () => context.push(Routes.shop),
+              )
+            : CustomScrollView(
+                key: const ValueKey('results'),
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.page,
+                      AppSpacing.md,
+                      AppSpacing.page,
+                      AppSpacing.md,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: Text(
+                        '${results.length} result${results.length == 1 ? '' : 's'} for “$query”',
+                        style: context.text.bodySmall,
                       ),
-                      SliverProductGrid(products: results),
-                      const SliverToBoxAdapter(
-                        child: SizedBox(height: AppSpacing.xxl),
-                      ),
-                    ],
+                    ),
                   ),
+                  SliverProductGrid(products: results),
+                  const SliverToBoxAdapter(
+                    child: SizedBox(height: AppSpacing.xxl),
+                  ),
+                ],
+              ),
       ),
     );
   }
@@ -154,9 +154,12 @@ class _Suggestions extends ConsumerWidget {
               ),
               TextButton(
                 onPressed: ref.read(recentSearchesProvider.notifier).clear,
-                child: Text('Clear all',
-                    style: context.text.labelMedium
-                        ?.copyWith(color: c.textSecondary)),
+                child: Text(
+                  'Clear all',
+                  style: context.text.labelMedium?.copyWith(
+                    color: c.textSecondary,
+                  ),
+                ),
               ),
             ],
           ),
@@ -164,7 +167,11 @@ class _Suggestions extends ConsumerWidget {
             ListTile(
               contentPadding: EdgeInsets.zero,
               dense: true,
-              leading: Icon(LucideIcons.history, size: 18, color: c.textSecondary),
+              leading: Icon(
+                LucideIcons.history,
+                size: 18,
+                color: c.textSecondary,
+              ),
               title: Text(term, style: context.text.bodyLarge),
               trailing: IconButton(
                 tooltip: 'Remove',

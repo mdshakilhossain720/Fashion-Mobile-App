@@ -56,8 +56,11 @@ class CategoryCard extends StatelessWidget {
                     large ? category.name : category.label,
                     maxLines: large ? 1 : 2,
                     overflow: TextOverflow.ellipsis,
-                    style: (large ? context.text.titleLarge : context.text.titleSmall)
-                        ?.copyWith(color: Colors.white, height: 1.15),
+                    style:
+                        (large
+                                ? context.text.titleLarge
+                                : context.text.titleSmall)
+                            ?.copyWith(color: Colors.white, height: 1.15),
                   ),
                   if (large) ...[
                     const SizedBox(height: 2),
@@ -65,8 +68,9 @@ class CategoryCard extends StatelessWidget {
                       category.tagline,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: context.text.bodySmall
-                          ?.copyWith(color: Colors.white70),
+                      style: context.text.bodySmall?.copyWith(
+                        color: Colors.white70,
+                      ),
                     ),
                   ],
                   if (itemCount != null) ...[

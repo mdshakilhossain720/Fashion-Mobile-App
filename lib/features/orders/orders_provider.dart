@@ -24,8 +24,8 @@ class OrdersNotifier extends Notifier<List<Order>> {
 
 final orderStatusFilterProvider =
     NotifierProvider.autoDispose<OrderStatusFilterNotifier, OrderStatus?>(
-  OrderStatusFilterNotifier.new,
-);
+      OrderStatusFilterNotifier.new,
+    );
 
 class OrderStatusFilterNotifier extends Notifier<OrderStatus?> {
   @override

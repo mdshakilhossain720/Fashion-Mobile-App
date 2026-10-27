@@ -40,8 +40,7 @@ class ProductCard extends ConsumerStatefulWidget {
     BuildContext context,
     double width, {
     bool withProgress = false,
-  }) =>
-      width / imageAspect + infoHeight(context, withProgress: withProgress);
+  }) => width / imageAspect + infoHeight(context, withProgress: withProgress);
 
   @override
   ConsumerState<ProductCard> createState() => _ProductCardState();
@@ -88,8 +87,9 @@ class _ProductCardState extends ConsumerState<ProductCard> {
                         child: Center(
                           child: Text(
                             'SOLD OUT',
-                            style: context.text.labelSmall
-                                ?.copyWith(color: Colors.white),
+                            style: context.text.labelSmall?.copyWith(
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),
@@ -154,8 +154,7 @@ class _ProductCardState extends ConsumerState<ProductCard> {
                             ),
                           ),
                           _AddButton(
-                            onTap: () =>
-                                addToCartWithFeedback(context, ref, p),
+                            onTap: () => addToCartWithFeedback(context, ref, p),
                           ),
                         ],
                       ),

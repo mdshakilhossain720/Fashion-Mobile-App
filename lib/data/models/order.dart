@@ -15,8 +15,9 @@ enum OrderStatus {
 }
 
 enum DeliveryOption {
-  standard('Standard Delivery', '3–5 business days', 80),
-  express('Express Delivery', '1–2 business days', 150),
+  // Sample fees for the demo UI, not real shipping quotes.
+  standard('Standard Delivery', '3–5 business days', 60),
+  express('Express Delivery', '1–2 business days', 120),
   pickup('Store Pickup', 'Ready in 24 hours · Banani', 0);
 
   const DeliveryOption(this.title, this.eta, this.fee);
@@ -86,9 +87,8 @@ class Order {
   int get total => subtotal + shipping - discount;
   int get itemCount => items.fold(0, (sum, i) => sum + i.quantity);
 
-  DateTime get estimatedDelivery => placedAt.add(
-        Duration(days: delivery == DeliveryOption.express ? 2 : 5),
-      );
+  DateTime get estimatedDelivery =>
+      placedAt.add(Duration(days: delivery == DeliveryOption.express ? 2 : 5));
 
   static const trackingSteps = [
     'Order placed',

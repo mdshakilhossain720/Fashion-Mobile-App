@@ -4,8 +4,9 @@ abstract final class AppConstants {
   static const appVersion = '1.0.0 (demo)';
 
   static const freeShippingThreshold = 3000;
-  static const standardShipping = 80;
-  static const expressShipping = 150;
+  // Sample delivery fees for the demo UI.
+  static const standardShipping = 60;
+  static const expressShipping = 120;
 
   static const supportPhone = '+880 9612-668822';
   static const supportEmail = 'care@novafashion.demo';

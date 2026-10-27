@@ -69,21 +69,21 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       _dob != _original.dateOfBirth;
 
   DemoUser get _draft => _original.copyWith(
-        name: _name.text.trim(),
-        email: _email.text.trim(),
-        phone: _phone.text.trim(),
-        avatarUrl: _avatarUrl,
-        clearAvatar: _avatarUrl == null,
-        gender: _gender,
-        clearGender: _gender == null,
-        dateOfBirth: _dob,
-        clearDateOfBirth: _dob == null,
-      );
+    name: _name.text.trim(),
+    email: _email.text.trim(),
+    phone: _phone.text.trim(),
+    avatarUrl: _avatarUrl,
+    clearAvatar: _avatarUrl == null,
+    gender: _gender,
+    clearGender: _gender == null,
+    dateOfBirth: _dob,
+    clearDateOfBirth: _dob == null,
+  );
 
   String get _initials => DemoUser(
-        name: _name.text.trim().isEmpty ? _original.name : _name.text,
-        email: '',
-      ).initials;
+    name: _name.text.trim().isEmpty ? _original.name : _name.text,
+    email: '',
+  ).initials;
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
@@ -321,9 +321,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                         SelectChip(
                           label: g.label,
                           selected: _gender == g,
-                          onTap: () => setState(
-                            () => _gender = _gender == g ? null : g,
-                          ),
+                          onTap: () =>
+                              setState(() => _gender = _gender == g ? null : g),
                         ),
                     ],
                   ),

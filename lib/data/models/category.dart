@@ -1,6 +1,16 @@
 import 'package:flutter/widgets.dart';
 
-enum CategoryId { men, women, kids, sport, home, travel, saree, pantsShirts, attar }
+enum CategoryId {
+  men,
+  women,
+  kids,
+  sport,
+  home,
+  travel,
+  saree,
+  pantsShirts,
+  attar,
+}
 
 class Category {
   const Category({

@@ -139,10 +139,15 @@ class ProfileTile extends StatelessWidget {
         style: context.text.titleSmall?.copyWith(color: color),
       ),
       subtitle: subtitle == null ? null : Text(subtitle!),
-      trailing: trailing ??
+      trailing:
+          trailing ??
           (onTap == null || destructive
               ? null
-              : Icon(LucideIcons.chevronRight, size: 18, color: c.textSecondary)),
+              : Icon(
+                  LucideIcons.chevronRight,
+                  size: 18,
+                  color: c.textSecondary,
+                )),
     );
   }
 }

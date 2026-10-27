@@ -63,7 +63,10 @@ class OrderCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Order ${order.id}', style: context.text.titleSmall),
+                        Text(
+                          'Order ${order.id}',
+                          style: context.text.titleSmall,
+                        ),
                         const SizedBox(height: AppSpacing.xxs),
                         Text(
                           formatDate(order.placedAt),
@@ -105,7 +108,10 @@ class OrderCard extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text(formatBdt(order.total), style: context.text.titleMedium),
+                      Text(
+                        formatBdt(order.total),
+                        style: context.text.titleMedium,
+                      ),
                       Text(
                         '${order.itemCount} item${order.itemCount == 1 ? '' : 's'}',
                         style: context.text.bodySmall,
@@ -117,7 +123,11 @@ class OrderCard extends StatelessWidget {
               const SizedBox(height: AppSpacing.md),
               Row(
                 children: [
-                  Icon(LucideIcons.creditCard, size: 14, color: c.textSecondary),
+                  Icon(
+                    LucideIcons.creditCard,
+                    size: 14,
+                    color: c.textSecondary,
+                  ),
                   const SizedBox(width: AppSpacing.xs),
                   Expanded(
                     child: Text(
