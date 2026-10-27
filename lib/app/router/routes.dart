@@ -3,6 +3,8 @@ import '../../data/repositories/product_repository.dart';
 
 /// Central route paths so screens never hard-code strings.
 abstract final class Routes {
+  static const splash = '/splash';
+
   // Shell tabs
   static const home = '/';
   static const categories = '/categories';

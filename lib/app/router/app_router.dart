@@ -18,6 +18,7 @@ import '../../features/search/search_screen.dart';
 import '../../features/shell/main_shell.dart';
 import '../../features/shell/not_found_screen.dart';
 import '../../features/shell/placeholder_screen.dart';
+import '../../features/splash/splash_screen.dart';
 import '../../features/wishlist/wishlist_screen.dart';
 import 'routes.dart';
 
@@ -30,11 +31,25 @@ GoRouterRedirect _requireSignIn(Ref ref) =>
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     navigatorKey: _rootKey,
-    initialLocation: Routes.home,
+    initialLocation: Routes.splash,
     errorBuilder: (_, state) => NotFoundScreen(path: state.uri.toString()),
     routes: [
+      GoRoute(
+        path: Routes.splash,
+        pageBuilder: (_, s) =>
+            NoTransitionPage(key: s.pageKey, child: const SplashScreen()),
+      ),
       StatefulShellRoute.indexedStack(
-        builder: (_, _, shell) => MainShell(navigationShell: shell),
+        // Fade in so the hand-off from the splash feels continuous.
+        pageBuilder: (_, s, shell) => CustomTransitionPage(
+          key: s.pageKey,
+          transitionDuration: const Duration(milliseconds: 500),
+          transitionsBuilder: (_, animation, _, child) => FadeTransition(
+            opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+            child: child,
+          ),
+          child: MainShell(navigationShell: shell),
+        ),
         branches: [
           StatefulShellBranch(
             routes: [
